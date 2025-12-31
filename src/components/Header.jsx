@@ -2,7 +2,10 @@ export function Header({ children }) {
   return (
     <div>
       {children}
-      <p>How to play: See how many unique pokemon you catch!</p>
+      <p>
+        <strong>How to play:</strong> See how many unique Pokémon in this group
+        you can catch!
+      </p>
     </div>
   );
 }
