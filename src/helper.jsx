@@ -20,6 +20,7 @@ export function processData(result) {
     id,
     name,
     image,
+    caught: false,
   };
 }
 
@@ -28,8 +29,3 @@ function capitalize(str) {
   const rest = str.slice(1);
   return firstLetter + rest;
 }
-
-// easy (5 random Pokémon index)
-// const randomEasy = 5;
-
-// randomize card locations

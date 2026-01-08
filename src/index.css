@@ -84,6 +84,18 @@ img {
   cursor: pointer;
 }
 
+.caught {
+  border: 5px solid #535bf2;
+}
+
+.missing.dex {
+  filter: contrast(1000%) brightness(0) saturate(100%) grayscale(100%);
+}
+
+.missing.dex > h1 {
+  visibility: hidden;
+}
+
 .card > h1 {
   font-size: 2em;
 }
