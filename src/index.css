@@ -92,8 +92,17 @@ img {
   filter: contrast(1000%) brightness(0) saturate(100%) grayscale(100%);
 }
 
+.missing.dex:hover {
+  filter: none;
+  /* visibility: inherit; */
+}
+
 .missing.dex > h1 {
   visibility: hidden;
+}
+
+.missing.dex:hover > h1 {
+  visibility: visible;
 }
 
 .card > h1 {

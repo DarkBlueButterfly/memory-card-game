@@ -5,11 +5,19 @@ import { Pokemon } from "./Cards";
 import { Body } from "./Body";
 import { Start } from "./Modal";
 
-function Game({ isOpen, setIsOpen, result, setResult, caught }) {
+function Game({
+  isOpen,
+  setIsOpen,
+  result,
+  setResult,
+  score,
+  setScore,
+  highScore,
+  setHighScore,
+  caught,
+}) {
   const [array, setArray] = useState([]);
   const [pokemon, setPokemon] = useState([]);
-  const [score, setScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
   const [found, setFound] = useState([]);
 
   useEffect(() => {
@@ -55,6 +63,8 @@ function Game({ isOpen, setIsOpen, result, setResult, caught }) {
   };
 
   const handleShuffle = (id) => {
+    const updateFound = [...found, id];
+
     if (found.includes(id)) {
       console.log("You lose");
       endGame("lose");
@@ -62,15 +72,14 @@ function Game({ isOpen, setIsOpen, result, setResult, caught }) {
       setScore(0);
     } else {
       shuffleCards();
-      setFound([...found, id]);
+      setFound(updateFound);
       AddScore();
-      console.log(found); // check
-    }
-
-    if (pokemon.length - 1 === found.length) {
-      console.log("You won!!!");
-      endGame("win");
-      caught(array);
+      console.log(updateFound); // check
+      if (pokemon.length === updateFound.length) {
+        console.log("You won!!!");
+        endGame("win");
+        caught(array);
+      }
     }
   };
 

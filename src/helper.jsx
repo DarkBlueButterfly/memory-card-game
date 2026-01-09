@@ -1,3 +1,8 @@
+// create array 1 - 151
+export const kantoPoke = Array(151)
+  .fill()
+  .map((_, i) => i + 1);
+
 // randomize Pokémon
 export const randomIndex = (count) => {
   const numSet = new Set();
