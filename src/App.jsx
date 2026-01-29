@@ -1,18 +1,27 @@
 import { useEffect, useState } from "react";
-import { Header } from "./components/Header";
+import Icon from "@mdi/react";
+import { mdiCloseBoxOutline, mdiThemeLightDark } from "@mdi/js";
 import { kantoPoke, processData } from "./helper";
+import useTheme from "./hooks/useTheme";
+import { Header } from "./components/Header";
 import Game from "./components/Game";
 import { Pokedex } from "./components/Pokedex";
+import Dropdown from "./components/Dropdown";
+import { Banner } from "./components/Banner";
+import { Congrats } from "./components/Congrats";
+import { Footer } from "./components/Footer";
+import { Warn } from "./components/Modal";
 
 function App() {
+  const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(true);
-  const [result, setResult] = useState("start");
+  const [warnIsOpen, setWarnIsOpen] = useState(false); // for warning
+  const [result, setResult] = useState("rules");
   const [activeTab, setActiveTab] = useState("home");
   const [score, setScore] = useState(0);
 
   const [highScore, setHighScore] = useState(() => {
-    const saved = localStorage.getItem("highScore");
-    return saved ? Number(saved) : 0;
+    return Number(localStorage.getItem("highScore")) || 0;
   });
 
   const [kanto, setKanto] = useState(() => {
@@ -43,9 +52,9 @@ function App() {
         const response = await Promise.all(
           kantoPoke.map((num) =>
             fetch(`https://pokeapi.co/api/v2/pokemon/${num}`).then((res) =>
-              res.json()
-            )
-          )
+              res.json(),
+            ),
+          ),
         );
 
         const processed = response.map(processData);
@@ -79,14 +88,57 @@ function App() {
 
     setCollection((prev) =>
       prev.map((poke) =>
-        caught.has(poke.id) ? { ...poke, caught: true } : poke
-      )
+        caught.has(poke.id) ? { ...poke, caught: true } : poke,
+      ),
     );
+  };
+
+  const reset = () => {
+    localStorage.removeItem("collection");
+    setCollection(structuredClone(kanto)); // set clone!
+    setScore(0);
+    localStorage.removeItem("highScore");
+    setHighScore(0);
+    console.log(kanto); // check
   };
 
   return (
     <>
       <Header>
+        <Banner>
+          <Dropdown>
+            <p
+              onClick={() => {
+                setResult("start");
+                setIsOpen(true);
+                setActiveTab("home");
+              }}
+            >
+              Game
+            </p>
+            <p
+              onClick={() => {
+                setResult("start");
+                setIsOpen(true);
+                setActiveTab("pokedex");
+              }}
+            >
+              Pokedex
+            </p>
+            <p
+              onClick={() => {
+                setResult("rules");
+                setIsOpen(true);
+                setActiveTab("home");
+              }}
+            >
+              How to Play
+            </p>
+          </Dropdown>
+          <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            <Icon path={mdiThemeLightDark} size={1} />
+          </button>
+        </Banner>
         <div className="header">
           <img
             className="head-img"
@@ -98,11 +150,9 @@ function App() {
               setActiveTab("home");
             }}
           />
-          {activeTab === "home" ? (
-            <h1>Pokémon Memory Game</h1>
-          ) : (
-            <h1>Pokédex</h1>
-          )}
+          {activeTab === "home" && <h1>Pokémon Memory Game</h1>}
+          {activeTab === "pokedex" && <h1>Pokédex</h1>}
+          {activeTab === "celebrate" && <h1>Let's Celebrate!</h1>}
           <img
             className="head-img"
             src="/Pokédex.png"
@@ -130,14 +180,40 @@ function App() {
         />
       )}
       {activeTab === "pokedex" && (
-        <Pokedex
-          collection={collection}
-          setCollection={setCollection}
-          setScore={setScore}
-          setHighScore={setHighScore}
-          kanto={kanto}
-        />
+        <Pokedex collection={collection} setActiveTab={setActiveTab} />
       )}
+      {activeTab === "celebrate" && (
+        <Congrats>
+          <button
+            onClick={() => {
+              setResult("warn");
+              setWarnIsOpen(true);
+            }}
+          >
+            Reset Collection
+          </button>
+        </Congrats>
+      )}
+      <Footer>
+        <button
+          onClick={() => {
+            setResult("warn");
+            setWarnIsOpen(true);
+          }}
+        >
+          <Icon path={mdiCloseBoxOutline} size={1} />
+        </button>
+        <Warn isOpen={warnIsOpen} setIsOpen={setWarnIsOpen} result={result}>
+          <button
+            onClick={() => {
+              reset();
+              setWarnIsOpen(false);
+            }}
+          >
+            Reset Collection
+          </button>
+        </Warn>
+      </Footer>
     </>
   );
 }

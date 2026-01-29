@@ -1,3 +1,5 @@
+import { Rules } from "./Rules";
+
 function Modal({ isOpen, onClose, children }) {
   if (!isOpen) return null;
 
@@ -17,6 +19,7 @@ export const Start = ({ isOpen, setIsOpen, result, children }) => {
   return (
     <>
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        {result === "rules" && <Rules />}
         {result === "start" && (
           <>
             <h2>Choose a Difficulty!</h2>
@@ -24,20 +27,47 @@ export const Start = ({ isOpen, setIsOpen, result, children }) => {
         )}
         {result === "win" && (
           <>
-            <h2>🎉 You Win!</h2>
-            <p>Great job! Think you can catch them all?</p>
+            <h2>🎉 Great job! 🎉</h2>
+            <p>Think you can catch them all?</p>
           </>
         )}
 
         {result === "lose" && (
           <>
             <h2>Oh no! You already caught this Pokémon...</h2>
-            <p>Try again?</p>
+            <p>
+              <strong>Hint:</strong> Just close out if you want to try this
+              group again!
+            </p>
+            <p>Or try another difficulty?</p>
           </>
         )}
         <br />
 
         {children}
+      </Modal>
+    </>
+  );
+};
+
+export const Warn = ({ isOpen, setIsOpen, result, children }) => {
+  return (
+    <>
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        {result === "warn" && (
+          <div className="warning">
+            <h2>Warning</h2>
+            <p>
+              This will clear all the Pokémon you have caught in your
+              collection.
+            </p>
+            <p>This will also reset your High Score.</p>
+          </div>
+        )}
+        <div>
+          <button onClick={() => setIsOpen(false)}>Cancel</button>
+          {children}
+        </div>
       </Modal>
     </>
   );

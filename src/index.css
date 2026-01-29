@@ -10,13 +10,97 @@
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: rgba(255, 255, 255, 0.87);
+    --bg: #242424;
+
+    /* body */
+    --bgImg: url(assets/Pokemon-bg-night.png);
+
+    /* a:hover */
+    --hoverColor: #535bf2;
+
+    /* button */
+    --btnBg: #1a1a1a;
+
+    /* .modal-content */
+    --modalBg: black;
+
+    /* .card */
+    --cardBorder: 3px solid blueviolet;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --text: #213547;
+    --bg: #ffffff;
+
+    /* body */
+    --bgImg: url(assets/Pokemon-bg-day.png);
+
+    /* a:hover */
+    --hoverColor: #747bff;
+
+    /* button */
+    --btnBg: #f9f9f9;
+
+    /* .modal-content */
+    --modalText: #213547;
+    --modalBg: #ffffff;
+
+    /* .card */
+    --cardBorder: 3px solid red;
+  }
+}
+
+[theme="dark"] {
+  --text: rgba(255, 255, 255, 0.87);
+  --bg: #242424;
+
+  /* body */
+  --bgImg: url(assets/Pokemon-bg-night.png);
+
+  /* a:hover */
+  --hoverColor: #535bf2;
+
+  /* button */
+  --btnBg: #1a1a1a;
+
+  /* .modal-content */
+  --modalBg: black;
+
+  /* .card */
+  --cardBorder: 3px solid blueviolet;
+}
+
+[theme="light"] {
+  --text: #213547;
+  --bg: #ffffff;
+
+  /* body */
+  --bgImg: url(assets/Pokemon-bg-day.png);
+
+  /* a:hover */
+  --hoverColor: #747bff;
+
+  /* button */
+  --btnBg: #f9f9f9;
+
+  /* .modal-content */
+  --modalText: #213547;
+  --modalBg: #ffffff;
+
+  /* .card */
+  --cardBorder: 3px solid red;
 }
 
 a {
@@ -25,7 +109,7 @@ a {
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: var(--hoverColor);
 }
 
 body {
@@ -34,6 +118,11 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+
+  background-image: var(--bgImg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
 }
 
 h1 {
@@ -48,7 +137,8 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  color: var(--text);
+  background-color: var(--btnBg);
   cursor: pointer;
   transition: border-color 0.25s;
 }
@@ -78,8 +168,55 @@ img {
   height: 300px;
 }
 
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.banner > button {
+  background: transparent;
+}
+
+.dropdown {
+  position: relative;
+  width: 150px;
+}
+
+.menu-btn {
+  float: left;
+  background: transparent;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  color: var(--text);
+  background: var(--bg);
+  border: var(--cardBorder);
+  z-index: 1000;
+}
+
+.menu > p:hover {
+  cursor: pointer;
+  color: var(--bg);
+  background-color: var(--text);
+}
+
+.img-c {
+  width: 500px;
+  height: 280px;
+}
+
 .card {
-  border: 3px solid blueviolet;
+  border: var(--cardBorder);
   padding: 2rem;
   cursor: pointer;
 }
@@ -94,7 +231,6 @@ img {
 
 .missing.dex:hover {
   filter: none;
-  /* visibility: inherit; */
 }
 
 .missing.dex > h1 {
@@ -119,10 +255,12 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 1000;
 }
 
 .modal-content {
-  background: black;
+  color: var(--modalText);
+  background: var(--modalBg);
   border: 2px solid red;
   padding: 20px;
   border-radius: 8px;
@@ -152,21 +290,43 @@ img {
   cursor: pointer;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.head-img:hover {
+  animation: bounce 0.6s cubic-bezier(0.6, 0, 0.5, 1.5) forwards;
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
   }
-  a:hover {
-    color: #747bff;
+  50% {
+    transform: translateY(-10px);
   }
-  button {
-    background-color: #f9f9f9;
+  100% {
+    transform: translateY(0);
   }
-  .modal-content {
-    background: #ffffff;
-  }
-  .card {
-    border: 3px solid red;
-  }
+}
+
+.footer {
+  background-color: color-mix(in srgb, var(--bg), transparent 30%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.footer > a {
+  display: flex;
+  gap: 2px;
+  margin: auto;
+}
+
+.footer > a:hover {
+  color: blueviolet;
+}
+
+.footer > button {
+  background: transparent;
 }

@@ -1,17 +1,33 @@
-# React + Vite
+# Pokémon Memory Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Created in accordance with **The Odin Project** [Project: Memory Card](https://www.theodinproject.com/lessons/node-path-react-new-memory-card)
 
-Currently, two official plugins are available:
+![How to play screen](src/assets/intro-screen.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- 3 levels of difficulty to test your memory
+- A Pokédex page that keeps track of all the Pokémon you have collected
+- A congratulatory page for collecting all 151 Pokémon from the Kanto region
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built With
 
-## Expanding the ESLint configuration
+- React + Vite
+- [Pokémon API](https://pokeapi.co/)
+- CSS for styling
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# memory-card-game
+## Screenshots
+
+![Easy difficulty screen in dark mode](src/assets/easy-game.png)
+Easy difficulty screen in dark mode
+
+![Easy difficulty screen in light mode](src/assets/easy-game-light.png)
+Easy difficulty screen in light mode
+
+![Pokédex screen](src/assets/pokedex-screen.png)
+Pokédex screen featuring a caught Charmander and hover over Charizard revealing its picture and name.
+
+## Credits
+
+Background images credit to [PhoenixOfLight92 on DeviantArt](https://www.deviantart.com/phoenixoflight92)
+Celebrating Pokémon GIF credit to [GIPHY](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2Z1NW5tdTd1cjBjeXp6MGt6NGV0M3czODhhN3RqNWhocGFvbDA4ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MhHXeM4SpKrpC/giphy.gif)

@@ -25,14 +25,14 @@ function Game({
       const response = await Promise.all(
         array.map((num) =>
           fetch(`https://pokeapi.co/api/v2/pokemon/${num}`).then((res) =>
-            res.json()
-          )
-        )
+            res.json(),
+          ),
+        ),
       );
 
       response.map((res) => {
         let processed = processData(res);
-        console.log(processed); // check
+        // console.log(processed); // check
         setPokemon((prev) => [...prev, processed]);
       });
     };
@@ -74,7 +74,7 @@ function Game({
       shuffleCards();
       setFound(updateFound);
       AddScore();
-      console.log(updateFound); // check
+      // console.log(updateFound); // check
       if (pokemon.length === updateFound.length) {
         console.log("You won!!!");
         endGame("win");
