@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { processData, randomIndex } from "../helper";
+import { randomIndex } from "../helper";
 import { ScoreBoard } from "./Header";
 import { Pokemon } from "./Cards";
 import { Body } from "./Body";
@@ -15,30 +15,20 @@ function Game({
   highScore,
   setHighScore,
   caught,
+  kanto,
 }) {
   const [array, setArray] = useState([]);
   const [pokemon, setPokemon] = useState([]);
   const [found, setFound] = useState([]);
 
   useEffect(() => {
-    const fetchPokemon = async () => {
-      const response = await Promise.all(
-        array.map((num) =>
-          fetch(`https://pokeapi.co/api/v2/pokemon/${num}`).then((res) =>
-            res.json(),
-          ),
-        ),
-      );
-
-      response.map((res) => {
-        let processed = processData(res);
-        // console.log(processed); // check
-        setPokemon((prev) => [...prev, processed]);
-      });
+    const fetchPokemon = () => {
+      const fetch = kanto.filter((poke) => array.includes(poke.id));
+      setPokemon(fetch);
     };
 
     fetchPokemon();
-  }, [array]);
+  }, [array, kanto]);
 
   const handleGenerate = (num) => {
     const data = randomIndex(num);
@@ -66,7 +56,6 @@ function Game({
     const updateFound = [...found, id];
 
     if (found.includes(id)) {
-      console.log("You lose");
       endGame("lose");
       setFound([]);
       setScore(0);
@@ -76,7 +65,6 @@ function Game({
       AddScore();
       // console.log(updateFound); // check
       if (pokemon.length === updateFound.length) {
-        console.log("You won!!!");
         endGame("win");
         caught(array);
       }

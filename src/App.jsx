@@ -3,11 +3,11 @@ import Icon from "@mdi/react";
 import { mdiCloseBoxOutline, mdiThemeLightDark } from "@mdi/js";
 import { kantoPoke, processData } from "./helper";
 import useTheme from "./hooks/useTheme";
+import { Banner } from "./components/Banner";
 import { Header } from "./components/Header";
+import Dropdown from "./components/Dropdown";
 import Game from "./components/Game";
 import { Pokedex } from "./components/Pokedex";
-import Dropdown from "./components/Dropdown";
-import { Banner } from "./components/Banner";
 import { Congrats } from "./components/Congrats";
 import { Footer } from "./components/Footer";
 import { Warn } from "./components/Modal";
@@ -58,7 +58,7 @@ function App() {
         );
 
         const processed = response.map(processData);
-        console.log(processed); // doesn't show if there's localstorage!
+        // console.log(processed); // doesn't show if there's localstorage!
         localStorage.setItem("collection", JSON.stringify(processed));
         localStorage.setItem("kanto", JSON.stringify(processed));
         setKanto(processed); // setup for reset
@@ -99,7 +99,7 @@ function App() {
     setScore(0);
     localStorage.removeItem("highScore");
     setHighScore(0);
-    console.log(kanto); // check
+    // console.log(kanto); // check
   };
 
   return (
@@ -177,6 +177,7 @@ function App() {
           highScore={highScore}
           setHighScore={setHighScore}
           caught={caughtPokemon}
+          kanto={kanto}
         />
       )}
       {activeTab === "pokedex" && (

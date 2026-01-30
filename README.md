@@ -4,6 +4,8 @@ Created in accordance with **The Odin Project** [Project: Memory Card](https://w
 
 ![How to play screen](src/assets/intro-screen.png)
 
+### 🔗 [Live Preview](https://memory-card-game-omega-ten.vercel.app/)
+
 ## Features
 
 - 3 levels of difficulty to test your memory
@@ -15,6 +17,34 @@ Created in accordance with **The Odin Project** [Project: Memory Card](https://w
 - React + Vite
 - [Pokémon API](https://pokeapi.co/)
 - CSS for styling
+
+## Getting Started
+
+Setup to run locally:
+
+1. Clone the repository.
+
+```sh
+git clone git@github.com:DarkBlueButterfly/memory-card-game.git
+```
+
+2. Navigate to cloned directory.
+
+```sh
+cd memory-card-game
+```
+
+3. Install dependencies.
+
+```sh
+npm install
+```
+
+4. Run the project!
+
+```sh
+npm start
+```
 
 ## Screenshots
 
@@ -30,4 +60,7 @@ Pokédex screen featuring a caught Charmander and hover over Charizard revealing
 ## Credits
 
 Background images credit to [PhoenixOfLight92 on DeviantArt](https://www.deviantart.com/phoenixoflight92)
+
 Celebrating Pokémon GIF credit to [GIPHY](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2Z1NW5tdTd1cjBjeXp6MGt6NGV0M3czODhhN3RqNWhocGFvbDA4ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MhHXeM4SpKrpC/giphy.gif)
+
+Pokémon and Pokémon character names are trademarks of Nintendo
